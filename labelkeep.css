@@ -1,0 +1,14 @@
+.lk-caption {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.lk-size,
+.lk-edition,
+.lk-price,
+.lk-custom {
+  display: inline-block;
+  vertical-align: top;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+}

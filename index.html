@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Labelkeep — 작품 캡션 줄바꿈 실험실</title>
+  <meta name="description" content="한국어와 영어 작품 캡션에서 치수, 가격, 에디션을 한 줄에 묶어 보고 결과를 HTML과 CSS로 가져가세요.">
+  <link rel="stylesheet" href="./labelkeep.css">
+  <link rel="stylesheet" href="./demo.css">
+  <script defer src="./labelkeep.js"></script>
+  <script defer src="./demo.js"></script>
+</head>
+<body>
+  <header>
+    <div class="head">
+      <h1 lang="en">Labelkeep</h1>
+      <div class="language" role="group" aria-label="Language / 언어">
+        <button type="button" lang="ko" data-lang="ko" aria-pressed="true">한국어</button>
+        <button type="button" lang="en" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+    <p data-key="lead">작품 크기, 에디션, 가격을 각각 한 줄에 묶어 보세요.</p>
+  </header>
+
+  <main>
+    <noscript>이 실험에는 자바스크립트가 필요합니다. JavaScript is required to run the demo.</noscript>
+    <div class="workbench">
+      <section class="editor" aria-labelledby="editor-heading">
+        <div class="row">
+          <h2 id="editor-heading"><label for="caption" data-key="caption">작품 캡션</label></h2>
+          <button type="button" id="reset" class="link" data-key="reset">예시 복원</button>
+        </div>
+        <textarea id="caption" rows="5" maxlength="3000" spellcheck="false" aria-describedby="tip" placeholder="작품 정보를 입력하세요"></textarea>
+        <p id="tip" class="note" data-key="tip">한 줄에 두고 싶은 구절을 선택해 직접 묶을 수도 있습니다.</p>
+        <div class="selection">
+          <button type="button" class="outline" id="group" data-key="group">선택한 구절 묶기</button>
+          <button type="button" class="link" id="clear" data-key="clear" hidden>모두 풀기</button>
+        </div>
+        <div id="customs"></div>
+        <p id="notice" class="note" role="status"></p>
+      </section>
+
+      <section class="proof" aria-labelledby="proof-heading">
+        <div class="width">
+          <h2 id="proof-heading"><label for="measure" data-key="measure">캡션 너비</label></h2>
+          <input type="range" id="measure" min="120" max="340" step="1" value="226">
+          <output id="current" for="measure">226 px</output>
+        </div>
+        <div class="pair">
+          <figure>
+            <figcaption data-key="before">기본 줄바꿈</figcaption>
+            <div class="specimen">
+              <div class="sheet"><div id="before" class="lk-caption"></div></div>
+            </div>
+          </figure>
+          <figure class="after">
+            <figcaption data-key="after">묶은 뒤</figcaption>
+            <div class="specimen">
+              <div class="sheet"><div id="after" class="lk-caption"></div></div>
+            </div>
+          </figure>
+        </div>
+        <div class="under">
+          <p class="note" id="result"></p>
+          <label class="highlight"><input type="checkbox" id="highlight" checked><span data-key="highlight">묶음 표시</span></label>
+        </div>
+      </section>
+    </div>
+
+    <section class="export" aria-label="HTML + CSS">
+      <div class="row">
+        <h2>HTML + CSS</h2>
+        <button type="button" id="copy" class="solid" data-key="copy">코드 복사</button>
+      </div>
+      <p class="note" data-key="export">배경색과 가이드 선은 미리보기에만 표시됩니다. 캡션보다 긴 묶음은 두 줄 이상으로 나뉠 수 있습니다.</p>
+      <pre tabindex="0"><code id="snippet"></code></pre>
+      <p id="copied" class="note" role="status"></p>
+    </section>
+  </main>
+
+  <footer>
+    <p data-key="local">입력한 문장은 이 브라우저에서만 처리합니다.</p>
+    <nav aria-label="Files">
+      <a href="./labelkeep.js" download>labelkeep.js</a>
+      <a href="./labelkeep.css" download>labelkeep.css</a>
+      <a href="./README.md" download>README</a>
+    </nav>
+  </footer>
+</body>
+</html>

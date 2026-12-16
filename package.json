@@ -1,0 +1,13 @@
+{
+  "name": "labelkeep",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Keep dimensions, won prices and edition numbers together in Korean and English art captions.",
+  "type": "commonjs",
+  "main": "labelkeep.js",
+  "types": "labelkeep.d.ts",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test"
+  }
+}
