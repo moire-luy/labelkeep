@@ -3,37 +3,41 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Labelkeep — 작품 캡션 줄바꿈 실험실</title>
-  <meta name="description" content="한국어와 영어 작품 캡션에서 치수, 가격, 에디션을 한 줄에 묶어 보고 결과를 HTML과 CSS로 가져가세요.">
+  <title>Labelkeep · 작품 캡션 줄바꿈</title>
+  <meta name="description" content="작품 캡션의 크기, 에디션, 가격을 각각 한 줄에 묶고 HTML과 CSS로 내보내는 도구.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./labelkeep.css">
-  <link rel="stylesheet" href="./demo.css">
+  <link rel="stylesheet" href="./demo.css?v=2">
   <script defer src="./labelkeep.js"></script>
-  <script defer src="./demo.js"></script>
+  <script defer src="./demo.js?v=2"></script>
 </head>
 <body>
-  <header>
-    <div class="head">
-      <h1 lang="en">Labelkeep</h1>
+  <div class="top">
+    <header class="wrap">
+      <a id="home" href="https://moire-luy.github.io/" aria-label="Moiré"><svg viewBox="0 192 576 408" aria-hidden="true"><g transform="rotate(180 288.0 396.0) "><path fill="currentColor" d="M0 192H132V600H0ZM146 192A208 208 0 0 1 354 400V600H214V400A352.12 352.12 0 0 0 146 192ZM368 192A208 208 0 0 1 576 400V600H436V400A352.12 352.12 0 0 0 368 192Z"/></g></svg></a>
       <div class="language" role="group" aria-label="Language / 언어">
         <button type="button" lang="ko" data-lang="ko" aria-pressed="true">한국어</button>
-        <button type="button" lang="en" data-lang="en" aria-pressed="false">EN</button>
+        <button type="button" lang="en" data-lang="en" aria-pressed="false">English</button>
       </div>
+    </header>
+    <div class="wrap">
+      <h1 lang="en">Labelkeep</h1>
+      <p class="lead" data-key="lead">작품 캡션의 크기, 에디션, 가격을 각각 한 줄에 묶습니다.</p>
     </div>
-    <p data-key="lead">작품 크기, 에디션, 가격을 각각 한 줄에 묶어 보세요.</p>
-  </header>
+  </div>
 
-  <main>
-    <noscript>이 실험에는 자바스크립트가 필요합니다. JavaScript is required to run the demo.</noscript>
+  <main class="wrap">
+    <noscript>자바스크립트를 켜야 쓸 수 있습니다. JavaScript is required to run the demo.</noscript>
     <div class="workbench">
       <section class="editor" aria-labelledby="editor-heading">
         <div class="row">
           <h2 id="editor-heading"><label for="caption" data-key="caption">작품 캡션</label></h2>
-          <button type="button" id="reset" class="link" data-key="reset">예시 복원</button>
+          <button type="button" id="reset" class="link" data-key="reset">예시 되돌리기</button>
         </div>
-        <textarea id="caption" rows="5" maxlength="3000" spellcheck="false" aria-describedby="tip" placeholder="작품 정보를 입력하세요"></textarea>
-        <p id="tip" class="note" data-key="tip">한 줄에 두고 싶은 구절을 선택해 직접 묶을 수도 있습니다.</p>
+        <textarea id="caption" rows="5" maxlength="3000" spellcheck="false" aria-describedby="tip" placeholder="캡션을 입력하세요"></textarea>
+        <p id="tip" class="note" data-key="tip">다른 구절도 직접 골라 묶을 수 있습니다.</p>
         <div class="selection">
-          <button type="button" class="outline" id="group" data-key="group">선택한 구절 묶기</button>
+          <button type="button" class="outline" id="group" data-key="group">고른 구절 묶기</button>
           <button type="button" class="link" id="clear" data-key="clear" hidden>모두 풀기</button>
         </div>
         <div id="customs"></div>
@@ -72,19 +76,27 @@
         <h2>HTML + CSS</h2>
         <button type="button" id="copy" class="solid" data-key="copy">코드 복사</button>
       </div>
-      <p class="note" data-key="export">배경색과 가이드 선은 미리보기에만 표시됩니다. 캡션보다 긴 묶음은 두 줄 이상으로 나뉠 수 있습니다.</p>
+      <p class="note" data-key="export">배경색과 점선은 미리보기에만 나옵니다. 캡션 너비보다 긴 묶음은 줄이 바뀔 수 있습니다.</p>
       <pre tabindex="0"><code id="snippet"></code></pre>
       <p id="copied" class="note" role="status"></p>
     </section>
-  </main>
-
-  <footer>
-    <p data-key="local">입력한 문장은 이 브라우저에서만 처리합니다.</p>
+    <div class="files">
+    <p data-key="local">입력한 글은 이 브라우저 밖으로 나가지 않습니다.</p>
     <nav aria-label="Files">
       <a href="./labelkeep.js" download>labelkeep.js</a>
       <a href="./labelkeep.css" download>labelkeep.css</a>
       <a href="./README.md" download>README</a>
     </nav>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <svg viewBox="0 192 576 408" aria-hidden="true"><g transform="rotate(180 288.0 396.0) "><path fill="currentColor" d="M0 192H132V600H0ZM146 192A208 208 0 0 1 354 400V600H214V400A352.12 352.12 0 0 0 146 192ZM368 192A208 208 0 0 1 576 400V600H436V400A352.12 352.12 0 0 0 368 192Z"/></g></svg>
+      <span>© 2026 Woosang Luy</span>
+      <a href="https://github.com/moire-luy">GitHub</a>
+      <a href="https://www.linkedin.com/in/woosang-luy/">LinkedIn</a>
+    </div>
   </footer>
 </body>
 </html>

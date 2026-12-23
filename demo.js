@@ -3,13 +3,13 @@
 
   const strings = {
     ko: {
-      title: 'Labelkeep — 작품 캡션 줄바꿈 실험실',
-      lead: '작품 크기, 에디션, 가격을 각각 한 줄에 묶어 보세요.',
+      title: 'Labelkeep · 작품 캡션 줄바꿈',
+      lead: '작품 캡션의 크기, 에디션, 가격을 각각 한 줄에 묶습니다.',
       caption: '작품 캡션',
-      reset: '예시 복원',
-      placeholder: '작품 정보를 입력하세요',
-      tip: '한 줄에 두고 싶은 구절을 선택해 직접 묶을 수도 있습니다.',
-      group: '선택한 구절 묶기',
+      reset: '예시 되돌리기',
+      placeholder: '캡션을 입력하세요',
+      tip: '다른 구절도 직접 골라 묶을 수 있습니다.',
+      group: '고른 구절 묶기',
       clear: '직접 묶은 구절 풀기',
       measure: '캡션 너비',
       before: '기본 줄바꿈',
@@ -17,23 +17,23 @@
       highlight: '묶음 표시',
       copy: '코드 복사',
       export:
-        '배경색과 가이드 선은 미리보기에만 표시됩니다. 캡션보다 긴 묶음은 두 줄 이상으로 나뉠 수 있습니다.',
-      local: '입력한 문장은 이 브라우저에서만 처리합니다.',
+        '배경색과 점선은 미리보기에만 나옵니다. 캡션 너비보다 긴 묶음은 줄이 바뀔 수 있습니다.',
+      local: '입력한 글은 이 브라우저 밖으로 나가지 않습니다.',
       sample:
         '물결 연작 3, 2026\n종이에 실크스크린, 72.7 × 60.6 cm\n에디션 3/12, 판매가 1억 2,000만 원',
-      empty: '캡션을 입력하면 두 가지 줄바꿈을 비교할 수 있습니다.',
-      none: '인식한 묶음이 없습니다. 직접 구절을 선택해 보세요.',
-      count: (n) => '총 ' + n + '개 묶음',
-      choose: '먼저 캡션에서 원하는 구절을 선택하세요.',
-      multiline: '직접 줄을 바꾼 곳은 한 번에 묶을 수 없습니다.',
-      resetGroups: '캡션을 수정해 직접 묶은 구절을 풀었습니다.',
+      empty: '캡션을 입력하면 묶기 전과 뒤를 나란히 보여 줍니다.',
+      none: '찾은 묶음이 없습니다. 구절을 직접 골라 묶을 수 있습니다.',
+      count: (n) => '묶음 ' + n + '개',
+      choose: '먼저 캡션에서 묶을 구절을 고르세요.',
+      multiline: '줄을 바꾼 곳은 한 번에 묶지 못합니다.',
+      resetGroups: '캡션을 고쳐서 직접 묶은 구절이 풀렸습니다.',
       remove: '묶음 풀기',
-      restored: '예시와 기본 너비를 복원했습니다.',
+      restored: '예시와 너비를 처음대로 되돌렸습니다.',
       copied: 'HTML과 CSS를 복사했습니다.',
-      fallback: '코드를 선택했습니다. ⌘C 또는 Ctrl+C로 복사하세요.',
+      fallback: '코드를 선택해 두었습니다. ⌘C나 Ctrl+C로 복사하세요.',
     },
     en: {
-      title: 'Labelkeep — Artwork caption lab',
+      title: 'Labelkeep · Artwork captions',
       lead: 'Keep measurements, edition numbers and prices together in artwork captions.',
       caption: 'Artwork caption',
       reset: 'Reset example',
@@ -189,6 +189,7 @@
     t = strings[lang];
     document.documentElement.lang = lang;
     document.title = t.title;
+    el('home').href = 'https://moire-luy.github.io/' + (lang === 'en' ? '?lang=en' : '');
     document.querySelectorAll('[data-key]').forEach((node) => {
       node.textContent = t[node.dataset.key];
     });

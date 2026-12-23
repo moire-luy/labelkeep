@@ -2,11 +2,11 @@
 
 [한국어로 실행](https://moire-luy.github.io/labelkeep/) · [Try in English](https://moire-luy.github.io/labelkeep/?lang=en)
 
-![Labelkeep · artwork caption lab](preview.png)
+![Labelkeep · artwork captions](preview.png)
 
 Keep dimensions, edition numbers and Korean won prices together in artwork captions.
 
-한국어와 영어가 섞인 작품 캡션에서 `72.7 × 60.6 cm`의 단위만 다음 줄로 넘어가면 작품 크기를 한눈에 읽기 어렵습니다. Labelkeep은 크기, 에디션, 원화 가격을 찾아 한 줄에 들어가는 만큼 묶습니다. [실험실](./index.html)을 로컬에서 열면 캡션 너비를 바꿔 두 결과를 비교하고 직접 구절을 묶을 수 있습니다.
+한국어와 영어가 섞인 작품 캡션에서 `72.7 × 60.6 cm`의 단위만 다음 줄로 넘어가면 작품 크기를 한눈에 읽기 어렵습니다. Labelkeep은 크기, 에디션, 원화 가격을 찾아 각각 한 줄에 묶습니다. 캡션 너비보다 긴 묶음은 줄이 바뀝니다. [index.html](./index.html)에서 캡션 너비를 바꿔 가며 묶기 전과 뒤를 비교하고 구절도 직접 묶을 수 있습니다.
 
 ## Try the lab
 
@@ -70,4 +70,4 @@ For a reproducible line-break report, include a fictional caption, the expected 
 
 ## License
 
-Code is distributed under the MIT license. The demo uses [Bricolage Grotesque](https://github.com/ateliertriay/bricolage) under the [SIL Open Font License 1.1](./OFL.txt).
+Code is distributed under the MIT license. The demo uses `moire-sans.woff2`, a renamed subset of [Pretendard](https://github.com/orioncactus/pretendard) that covers only the characters on the page, under the [SIL Open Font License 1.1](./OFL.txt).
